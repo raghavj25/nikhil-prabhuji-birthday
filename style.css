@@ -1,0 +1,102 @@
+@font-face{font-family:Rozha;src:url(fonts/rozha-one-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Tiro;src:url(fonts/tiro-devanagari-sanskrit-latin-400-normal.woff2) format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Tiro;src:url(fonts/tiro-devanagari-sanskrit-devanagari-400-normal.woff2) format("woff2");font-display:swap;unicode-range:U+0900-097F,U+200C-200D,U+25CC}
+
+:root{
+  --midnight:#070b26; --peacock:#0e6f86; --teal:#2bb3a3; --gold:#e8b54a; --lightgold:#ffe2a0;
+  --saffron:#f29a2e; --cream:#fbeed3; --lotus:#d4507f;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none;background:var(--midnight)}
+body{
+  position:fixed;inset:0;touch-action:none;user-select:none;-webkit-user-select:none;
+  -webkit-tap-highlight-color:transparent;color:var(--cream);font-family:Tiro,Georgia,serif;
+  display:flex;flex-direction:column;
+}
+.sky{position:absolute;inset:0;background:
+  radial-gradient(ellipse 90% 45% at 50% 30%,rgba(14,111,134,.55),transparent 70%),
+  radial-gradient(ellipse 80% 30% at 50% 100%,rgba(242,154,46,.22),transparent 70%),
+  linear-gradient(#050820,#0b1442 55%,#0a1a4a)}
+.moon{position:absolute;top:13%;right:11%;width:44px;height:44px;border-radius:50%;box-shadow:-9px 7px 0 0 #ffe9b8;transform:scale(.8);filter:drop-shadow(0 0 10px rgba(255,226,160,.6))}
+canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.landscape{position:absolute;left:0;bottom:0;width:100%;height:20vh;min-height:90px}
+.ripples{opacity:.5;animation:ripple 5s ease-in-out infinite alternate}
+.arch{position:absolute;inset:0;width:100%;height:100%;stroke-width:1.5;opacity:.75;pointer-events:none}
+.toran{position:absolute;top:0;left:0;width:100%;height:92px;overflow:visible;pointer-events:none}
+.strand{transform-box:fill-box;transform-origin:50% 0;animation:sway 5s ease-in-out infinite alternate}
+
+main{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  padding:calc(env(safe-area-inset-top) + min(11svh,92px)) clamp(30px,9vw,48px) 4px;gap:min(1.5svh,14px);transition:opacity .9s}
+.greeting{animation:rise 1.4s cubic-bezier(.2,.7,.2,1) both}
+.hare{font-size:clamp(17px,min(5.4vw,3svh),26px);color:var(--saffron)}
+h1{font-family:Rozha,Georgia,serif;font-weight:400;font-size:clamp(28px,min(10.4vw,5.9svh),62px);line-height:1.1;max-width:11.5em;margin:.15em auto .25em;color:var(--cream);text-wrap:balance;text-shadow:0 0 28px rgba(232,181,74,.35)}
+.name{font-family:Rozha,Georgia,serif;font-size:clamp(21px,min(7vw,3.9svh),38px);color:var(--gold);line-height:1.2}
+.emblem{position:relative;width:min(70vw,300px,34svh);height:min(12svh,108px);flex:none;margin-top:2px;animation:rise 1.4s .25s both}
+.flute{position:absolute;left:0;bottom:6%;width:100%;transform:rotate(-5deg)}
+#feather{position:absolute;left:63%;bottom:14%;height:96%;overflow:visible;transform-origin:50% 100%;animation:feather 4.5s ease-in-out infinite alternate}
+.blessing{font-size:clamp(14px,min(4.3vw,2.35svh),20px);line-height:1.6;max-width:30em;animation:rise 1.4s .5s both;text-wrap:pretty}
+.letter{max-width:30em;font-size:clamp(13.5px,min(4vw,2.2svh),19px);line-height:1.55;padding:1em 1.1em;border:1px solid rgba(232,181,74,.6);border-radius:120px 120px 12px 12px / 36px 36px 12px 12px;background:rgba(7,11,38,.82);animation:rise 1.2s both}
+.letter p+p{margin-top:.55em}
+.sign{font-family:Rozha,Georgia,serif;color:var(--gold);font-size:1.15em}
+[hidden]{display:none!important}
+.blessed .hare,.blessed .emblem{display:none}
+.blessed h1{font-size:clamp(22px,min(7.4vw,4svh),44px)}
+
+footer{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:0 16px calc(env(safe-area-inset-bottom) + min(2.4svh,22px));animation:rise 1.4s .8s both;transition:opacity .9s}
+.offering{width:min(58vw,240px,26svh);filter:drop-shadow(0 0 16px rgba(242,154,46,.35))}
+.flame{transform-box:fill-box;transform-origin:50% 100%;animation:flicker .9s ease-in-out infinite alternate}
+.f2{animation-delay:-.45s}
+#prompt{display:flex;align-items:center;gap:10px;font:inherit;font-size:clamp(16px,4.6vw,19px);color:#1a1033;background:linear-gradient(#ffe6a8,#e8b54a);border:0;border-radius:40px;padding:11px 24px;cursor:pointer;animation:glow 2.2s ease-in-out infinite alternate}
+#prompt svg{width:20px;height:20px;animation:nudge 1.4s ease-in-out infinite}
+#prompt:focus-visible{outline:3px solid var(--teal);outline-offset:4px}
+
+#veil{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 46%,rgba(5,8,32,.94) 30%,rgba(5,8,32,.6));opacity:0;transition:opacity .9s}
+#mantra{position:absolute;left:0;right:0;top:46%;transform:translateY(-35%);text-align:center;pointer-events:none;opacity:0;visibility:hidden;transition:opacity 1.1s,transform 1.4s,visibility 0s 1.4s;
+  color:var(--lightgold);font-size:clamp(24px,min(8.6vw,6.4svh),50px);line-height:1.65;padding:0 12px;
+  text-shadow:0 0 8px rgba(255,190,70,.8),0 0 28px rgba(242,154,46,.65),0 2px 3px #000}
+#mantra span{display:block;white-space:nowrap}
+#mantra p+p{margin-top:.5em}
+.celebrating #veil{opacity:1}
+.celebrating main,.celebrating footer{opacity:.06}
+.celebrating #mantra{opacity:1;visibility:visible;transform:translateY(-50%);transition:opacity 1.5s .25s,transform 6s cubic-bezier(.2,.6,.3,1),visibility 0s}
+
+@media (min-width:900px) and (min-height:600px){
+  h1{font-size:min(8svh,76px);max-width:14em}
+  .hare{font-size:min(3.6svh,32px)}.name{font-size:min(5svh,48px)}
+  .blessing,.letter{font-size:min(2.7svh,23px)}
+  .offering{width:min(30svh,300px)}
+}
+
+/* phones held sideways */
+@media (orientation:landscape) and (max-height:560px){
+  body{flex-direction:row}
+  main{padding:40px 16px 8px 40px;gap:6px}
+  footer{justify-content:center;padding-right:40px;width:34%}
+  h1{font-size:8.4svh;max-width:none}
+  .hare{font-size:4.6svh}.name{font-size:6svh}
+  .blessing,.letter{font-size:max(12px,3.6svh);line-height:1.45}
+  .emblem{display:none}
+  .letter{padding:.6em 1em}
+  .blessed h1{font-size:6svh}.blessed .name{display:none}
+  .offering{width:min(100%,200px)}
+  #mantra{font-size:8.4svh;line-height:1.55}
+  #mantra span{display:inline-block;margin:0 .2em}
+  .toran{height:50px}
+}
+@media (max-height:600px) and (orientation:portrait){
+  .blessed .offering{display:none}
+}
+
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes sway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+@keyframes feather{from{transform:rotate(16deg)}to{transform:rotate(30deg)}}
+@keyframes flicker{from{transform:scale(1,1) skewX(-3deg)}to{transform:scale(.9,1.14) skewX(3deg)}}
+@keyframes glow{from{box-shadow:0 0 10px rgba(232,181,74,.5)}to{box-shadow:0 0 34px rgba(255,205,100,.95)}}
+@keyframes nudge{0%,100%{transform:translateY(3px)}50%{transform:translateY(-3px)}}
+@keyframes ripple{from{transform:translateX(-8px)}to{transform:translateX(8px)}}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important}
+  #mantra,.celebrating #mantra{transform:translateY(-50%);transition:opacity .6s,visibility 0s}
+  #feather{transform:rotate(22deg)}
+}
